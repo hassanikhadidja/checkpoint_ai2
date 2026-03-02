@@ -1,0 +1,48 @@
+h2, h3 {
+  letter-spacing: -0.02em;
+  line-height: 1.6;
+  font: antialiased; /* improves readability on all devices */
+}
+.card {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+}
+
+.card img {
+  transition: transform 0.5s ease;
+}
+
+.card:hover img {
+  transform: scale(1.08);
+}
+.icon-sun {
+  transform: rotate(0deg) scale(1);
+  transition: transform 0.5s ease, opacity 0.5s ease;
+}
+
+.dark .icon-sun {
+  transform: rotate(-90deg) scale(0);
+  opacity: 0;
+}
+
+.icon-moon {
+  transform: rotate(90deg) scale(0);
+  opacity: 0;
+}
+
+.dark .icon-moon {
+  transform: rotate(0deg) scale(1);
+  opacity: 1;
+}
+.dark {
+  --bg: hsl(220, 20%, 8%);
+  --fg: hsl(40, 15%, 92%);
+  --card: hsl(220, 18%, 13%);
+  --card-fg: hsl(40, 15%, 92%);
+}

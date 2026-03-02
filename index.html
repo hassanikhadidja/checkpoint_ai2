@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Curated — Product Showcase</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="index.css">
+  <script src="index.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: hsl(40, 20%, 97%);
+      --fg: hsl(220, 20%, 12%);
+      --card: hsl(0, 0%, 100%);
+      --card-fg: hsl(220, 20%, 12%);
+      --primary: hsl(24, 80%, 55%);
+      --muted: hsl(220, 10%, 46%);
+      --secondary: hsl(40, 15%, 92%);
+      --accent: hsl(24, 60%, 94%);
+      --shadow: 0 1px 3px hsl(220 20% 12% / .04), 0 4px 12px hsl(220 20% 12% / .06);
+      --shadow-hover: 0 8px 30px hsl(24 80% 55% / .12), 0 4px 12px hsl(220 20% 12% / .08);
+      --transition: 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .dark {
+      --bg: hsl(220, 20%, 8%);
+      --fg: hsl(40, 15%, 92%);
+      --card: hsl(220, 18%, 13%);
+      --card-fg: hsl(40, 15%, 92%);
+      --primary: hsl(24, 85%, 58%);
+      --muted: hsl(220, 10%, 55%);
+      --secondary: hsl(220, 15%, 18%);
+      --accent: hsl(24, 40%, 18%);
+      --shadow: 0 1px 3px hsl(0 0% 0% / .2), 0 4px 12px hsl(0 0% 0% / .3);
+      --shadow-hover: 0 8px 30px hsl(24 85% 58% / .2), 0 4px 12px hsl(0 0% 0% / .3);
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      transition: background var(--transition), color var(--transition);
+      min-height: 100vh;
+    }
+
+    h1, h2, h3 { font-family: 'Space Grotesk', sans-serif; }
+
+    /* Header */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1.25rem 1.5rem;
+    }
+    .logo { font-size: 1.5rem; font-weight: 700; color: var(--fg); }
+    .logo span { color: var(--primary); }
+
+    /* Theme toggle */
+    .toggle-btn {
+      width: 48px; height: 48px;
+      border-radius: 50%;
+      border: none;
+      background: var(--secondary);
+      cursor: pointer;
+      position: relative;
+      transition: background var(--transition);
+    }
+    .toggle-btn:hover { background: var(--accent); }
+    .toggle-btn svg {
+      position: absolute;
+      top: 50%; left: 50%;
+      width: 20px; height: 20px;
+      transform: translate(-50%, -50%);
+      transition: opacity var(--transition), transform var(--transition);
+    }
+    .icon-sun { color: var(--primary); opacity: 1; transform: translate(-50%, -50%) rotate(0) scale(1); }
+    .icon-moon { color: var(--primary); opacity: 0; transform: translate(-50%, -50%) rotate(-90deg) scale(0); }
+    .dark .icon-sun { opacity: 0; transform: translate(-50%, -50%) rotate(90deg) scale(0); }
+    .dark .icon-moon { opacity: 1; transform: translate(-50%, -50%) rotate(0) scale(1); }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 3rem;
+      opacity: 0; transform: translateY(24px);
+      transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+    }
+    .hero.visible { opacity: 1; transform: translateY(0); }
+    .hero h2 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.15; font-weight: 700; }
+    .hero h2 span { color: var(--primary); }
+    .hero p { margin-top: 1rem; font-size: 1.125rem; color: var(--muted); }
+
+    /* Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem 5rem;
+    }
+
+    /* Card */
+    .card {
+      border-radius: 1rem;
+      overflow: hidden;
+      background: var(--card);
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      opacity: 0; transform: translateY(40px);
+      transition: opacity 0.7s ease-out, transform var(--transition), box-shadow var(--transition), background var(--transition);
+    }
+    .card.visible { opacity: 1; transform: translateY(0); }
+    .card:hover { transform: translateY(-8px) scale(1.02); box-shadow: var(--shadow-hover); }
+
+    .card-img {
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+    }
+    .card-img img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.7s ease-out;
+    }
+    .card:hover .card-img img { transform: scale(1.05); }
+
+    .card-body { padding: 1.5rem; }
+    .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; }
+    .card-top h3 { font-size: 1.125rem; font-weight: 700; color: var(--card-fg); }
+    .card-top .price { font-size: 0.875rem; font-weight: 600; color: var(--primary); }
+    .card-body p { font-size: 0.875rem; color: var(--muted); line-height: 1.6; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1 class="logo">Curated<span>.</span></h1>
+    <button class="toggle-btn" id="themeToggle" aria-label="Toggle theme">
+      <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+      </svg>
+      <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z"/>
+      </svg>
+    </button>
+  </header>
+
+  <section class="hero" id="hero">
+    <h2>Everyday essentials,<br><span>beautifully crafted</span></h2>
+    <p>A handpicked selection of premium products designed for modern living.</p>
+  </section>
+
+  <section class="grid">
+    <div class="card" style="transition-delay: 200ms">
+      <div class="card-img">
+        <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=640&q=80" alt="Studio Headphones" />
+      </div>
+      <div class="card-body">
+        <div class="card-top"><h3>Studio Headphones</h3><span class="price">$249</span></div>
+        <p>Immersive sound with 40-hour battery life and active noise cancellation.</p>
+      </div>
+    </div>
+    <div class="card" style="transition-delay: 350ms">
+      <div class="card-img">
+        <img src="https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=640&q=80" alt="Classic Timepiece" />
+      </div>
+      <div class="card-body">
+        <div class="card-top"><h3>Classic Timepiece</h3><span class="price">$189</span></div>
+        <p>Handcrafted leather strap with sapphire crystal display and 50m water resistance.</p>
+      </div>
+    </div>
+    <div class="card" style="transition-delay: 500ms">
+      <div class="card-img">
+        <img src="https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=640&q=80" alt="Portable Speaker" />
+      </div>
+      <div class="card-body">
+        <div class="card-top"><h3>Portable Speaker</h3><span class="price">$129</span></div>
+        <p>Room-filling 360° sound in a compact design with 12-hour playtime.</p>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // Theme toggle
+    document.getElementById('themeToggle').addEventListener('click', function () {
+      document.documentElement.classList.toggle('dark');
+    });
+
+    // Fade-in on load
+    window.addEventListener('DOMContentLoaded', function () {
+      setTimeout(function () {
+        document.getElementById('hero').classList.add('visible');
+        document.querySelectorAll('.card').forEach(function (card) {
+          card.classList.add('visible');
+        });
+      }, 100);
+    });
+  </script>
+</body>
+</html>
